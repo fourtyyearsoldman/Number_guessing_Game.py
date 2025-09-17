@@ -1,2 +1,19 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+import random
+print("welcome to my simple number guessing game, you got 4 lives to guess the number")
+userlives = 3
+random_value = random.randrange(1,20)
+user_inputvalue = int(input("Enter a number from 1 to 20 "))
+if user_inputvalue == random_value:
+    print("-------------CONGRATS YOU WON!-----------------")
+    exit()
+while user_inputvalue != random_value:
+    user_inputvalue = int(input("Enter a number from 1 to 20 "))
+    if user_inputvalue == random_value:
+        print("-------------CONGRATS YOU WON!-----------------")
+        break
+    else:
+        userlives -= 1
+        print(f"you have {userlives} lives left, be careful")
+        if userlives == 0:
+            print(f"---------------YOU LOST, THE NUMBER WAS {random_value}-----------------")
+            break
